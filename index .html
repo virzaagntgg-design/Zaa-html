@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Triponitrome</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Courier New', monospace;
+            background: linear-gradient(135deg, #0a0a2e, #1a0033);
+            color: #00ffcc;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        .container {
+            background: rgba(0, 0, 0, 0.85);
+            padding: 40px 50px;
+            border: 2px solid #00ffcc;
+            border-radius: 10px;
+            box-shadow: 0 0 30px #00ffcc;
+            text-align: center;
+            width: 380px;
+        }
+        h1 {
+            color: #ff00ff;
+            text-shadow: 0 0 10px #ff00ff;
+            margin-bottom: 30px;
+            font-size: 28px;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            margin: 12px 0;
+            background: #000;
+            border: 1px solid #00ffcc;
+            color: #00ffcc;
+            font-size: 16px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background: #ff00ff;
+            color: #000;
+            border: none;
+            font-weight: bold;
+            font-size: 18px;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: #00ffcc;
+            color: #000;
+            box-shadow: 0 0 20px #00ffcc;
+        }
+        .status {
+            margin-top: 15px;
+            font-size: 14px;
+            min-height: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔑 ADMIN ACCESS ONLY 🔑</h1>
+        <p>Triponitrome Underground Kingdom</p>
+        
+        <input type="text" id="username" placeholder="Username Admin" autocomplete="off">
+        <input type="password" id="password" placeholder="Password Khusus Admin" autocomplete="off">
+        
+        <button onclick="loginAdmin()">MASUK MODE ADMIN</button>
+        
+        <div class="status" id="status"></div>
+    </div>
+
+    <script>
+        function loginAdmin() {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            const status = document.getElementById('status');
+
+            // Contoh username & password admin (bisa diubah sesuai keinginan Yang Mulia)
+            const adminUser = "admin";
+            const adminPass = "incha123";
+
+            if (username === adminUser && password === adminPass) {
+                status.style.color = "#00ff00";
+                status.textContent = "✅ Login Berhasil! Selamat datang di Mode Admin, Yang Mulia.";
+                
+                // Bisa ditambahkan redirect atau tampilan admin panel kosong di sini
+                setTimeout(() => {
+                    alert("🌊 Selamat datang di Panel Admin Triponitrome!\n\nSemua akses terbuka untuk Yang Mulia.");
+                }, 800);
+            } else {
+                status.style.color = "#ff0066";
+                status.textContent = "❌ Akses Ditolak. Coba lagi.";
+            }
+        }
+
+        // Tekan Enter untuk login
+        document.addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                loginAdmin();
+            }
+        });
+    </script>
+</body>
+</html>
